@@ -1,6 +1,7 @@
 const std = @import("std");
 const rl = @import("raylib");
-const Block = @import("block.zig").Block;
+const blocks = @import("block.zig");
+const Block = blocks.Block; 
 const Vec2 = @import("player.zig").Vec2;
 const json = std.json;
 const LevelPath = "assets/levels/";
@@ -116,7 +117,7 @@ pub const Level = struct {
             .light_pos = .zero(),
             .grid = try init_grid(length, width, alloator),
             .models = BlockModels.init(alloator),
-            // zif fmt: onn
+            // zif fmt: on
         };
         return lvl;
     }
@@ -127,7 +128,7 @@ pub const Level = struct {
             const row = try alloator.alloc(Block, width);
             grid[i] = row;
             for (row) |*block| {
-                block.id = .empty;
+                block = blocks.EmptyBlock{};
             }
         }
         return grid;
@@ -148,11 +149,6 @@ pub const Level = struct {
     }
 
     pub fn deinit_grid(self: *Level, allocator: std.mem.Allocator) void {
-        for (self.grid orelse return, 0..) |_, i| {
-            allocator.free(self.grid.?[i]);
-        }
-        allocator.free(self.grid.?);
-        self.grid = null;
     }
 
     pub fn draw_2D_grid(center: rl.Vector3, width: f32, length: f32, spacing: f32, arrows: bool) void {
@@ -230,9 +226,9 @@ pub const Level = struct {
             self.models = .init(allocator);
         }
 
-        for (Block.enum_fields) |tag| {
-            if (tag == .empty) continue;
-            const path: []u8 = try tag.get_path(allocator);
+ //       for (each block ) |tag| {
+//            if (tag == .empty) continue
+            const path: []u8 =//; 
             defer allocator.free(path);
             const model = try rl.loadModel(@ptrCast(path));
             errdefer rl.unloadModel(model);
@@ -245,11 +241,10 @@ pub const Level = struct {
         var writer = std.Io.Writer.Allocating.init(allocator);
         defer writer.deinit();
 
-        var stringify = std.json.Stringify{ .options = .{}, .writer = &writer.writer };
-        stringify.write(self.toData()) catch |err| std.debug.print("error{any}\n", .{err});
 
-        const json_data = try writer.toOwnedSlice();
-        defer allocator.free(json_data);
+
+
+
 
         const lvl_name = @tagName(self.id); // return type : [:0] const u8;
         const full_path = try std.mem.concat(allocator, u8, &[_][]const u8{ LevelPath, lvl_name, json_suffix });
@@ -269,24 +264,6 @@ pub const Level = struct {
         defer allocator.free(full_path);
         const json_data = try std.fs.cwd().readFileAlloc(allocator, full_path, MaxBytesRead);
         defer allocator.free(json_data);
-        const parsed = try std.json.parseFromSlice(LevelData, allocator, json_data, .{});
-        defer parsed.deinit();
-        const lvlData: LevelData = parsed.value;
-        var lvl = Level.fromData(lvlData);
-
-        {
-            const grid = try allocator.alloc([]Block, lvl.grid.?.len);
-            errdefer lvl.deinit_grid(allocator);
-
-            for (lvl.grid.?, 0..) |old_row, i| {
-                const row = try allocator.alloc(Block, old_row.len);
-                grid[i] = row;
-                for (old_row, 0..) |block, j| {
-                    row[j] = block;
-                }
-            }
-            lvl.grid = grid;
-        }
 
         try lvl.import_models(allocator);
         return lvl;

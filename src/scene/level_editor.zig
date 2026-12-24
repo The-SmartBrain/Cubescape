@@ -14,7 +14,7 @@ pub const EditorScene = struct {
     camera: Camera,
     level: Level,
     collision: rl.RayCollision,
-    current_block_id: Block.BlockID,
+    current_block_id: Block.Type,
     keylist: Keybinds.BindList,
     // Setting default values WILL NOT work because the scene struct is initialised using an allocator instead of the normal way,
     // every value is thus set to its 0 value;
@@ -27,7 +27,7 @@ pub const EditorScene = struct {
         self.camera = .init(Camera.Default_Distance, 35, rl.Vector3{ .x = 1, .y = 1, .z = 1 });
 
         self.camera.follow_fn = Camera.simple_follow;
-        self.current_block_id = .simple;
+        self.current_block_id = Block.Type.Ground;
         self.keylist = try .import_init("editor_binds", self.allocator);
 
         self.level = Level.import_level(GlobalState.CurrentLevelID, self.allocator) catch |err| blk: {

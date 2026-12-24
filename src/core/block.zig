@@ -3,15 +3,13 @@ const model_suffix = ".obj";
 const ModelPath = "assets/models/";
 
 pub const Block = union(enum) {
-    pub const Blender_Unit_2_Raylib_Unit = 0.50;
+    pub const Type = std.meta.Tag(Block);
     ground: GroundBlock,
     spawn: SpawnBlock,
     end: EndBlock,
     wall: WallBlock,
+    empty: EmptyBlock,
 
-    pub fn t1(self: Block) void {
-        if (self == .wall) {}
-    }
     //    pub const BlockID = enum {
     //        empty,
     //        simple,
@@ -42,6 +40,7 @@ pub const GroundBlock = struct {};
 pub const SpawnBlock = struct {};
 pub const EndBlock = struct {};
 pub const WallBlock = struct {};
+pub const EmptyBlock = struct {};
 
 // Block
 // - type
