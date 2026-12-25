@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Cubescape"
-run/main_scene="uid://b0guyxyykrc6"
+run/main_scene="uid://brbh5xayta6wc"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
 [display]

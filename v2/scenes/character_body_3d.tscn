@@ -3,10 +3,18 @@
 [ext_resource type="Script" uid="uid://bjsqxmi7a8pdo" path="res://scripts/player.gd" id="1_cvunv"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_cvunv"]
+resource_local_to_scene = true
+size = Vector3(1, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cvunv"]
+resource_local_to_scene = true
+size = Vector3(1, 2, 1)
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=499990157]
 script = ExtResource("1_cvunv")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=377396492]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.579895, 0.19600129, -2.6240199)
 mesh = SubResource("BoxMesh_cvunv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2010677337]
+shape = SubResource("BoxShape3D_cvunv")
