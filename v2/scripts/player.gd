@@ -79,13 +79,13 @@ func _roll_trigger(dir:Direction) ->void:
 	
 func get_roll_collision_angle(dir:Direction) -> int:
 	var transform_function = _dir_2_func.get(dir)
+	var shape := PhysicsShapeQueryParameters3D.new()
+	shape.shape = $"CollisionShape3D".shape.duplicate()
+	shape.shape.size -= Vector3.ONE*0.01 # reduce the size a bit too avoid false collisions
+	shape.exclude = [get_rid(),$"../StaticBody3D".get_rid()]
 	for val in range(0,90,ROLL_COLLISION_DELTA):
 			transform_function.call(val)
-			var shape := PhysicsShapeQueryParameters3D.new()
-			shape.shape = $"CollisionShape3D".shape
-			shape.shape.size -= Vector3.ONE*0.1 # reduce the size a bit too avoid false collisions
 			shape.transform = transform
-			shape.exclude = [get_rid(),$"../StaticBody3D".get_rid()]
 			var got := get_world_3d().direct_space_state.intersect_shape(shape)
 			if len(got) != 0:
 				return val
