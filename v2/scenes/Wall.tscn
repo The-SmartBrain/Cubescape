@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://b3aqf0ouidpy4"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w8frs"]
+albedo_color = Color(0.40893424, 1, 0.27364755, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_6k1vx"]
+material = SubResource("StandardMaterial3D_w8frs")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_efbxx"]
 

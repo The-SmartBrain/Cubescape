@@ -12,41 +12,439 @@
 			"title": "Todo",
 			"tasks": [
 				"7c20c304-e129-4e64-999f-e65fc1c5ca2f",
-				"b63669f3-6340-4af7-8617-64d34ddb4d9d"
+				"75cf7e5f-b7f4-4e0b-b9f3-fbafcdc26665",
+				"20113984-bcf9-4ef2-91af-57273315c866",
+				"acadd995-cdad-4be0-8062-4fcd265f8b5c",
+				"565095eb-d88c-4305-b5f2-1333fa45b3b5",
+				"5f5bdeaa-7e4a-42fe-8d66-390e120ab2a3",
+				"2f5e2640-204c-450e-b376-d02c9e71d9df",
+				"ac487b56-2374-4e99-be58-c22fda720695",
+				"d7a70a63-a718-4b59-9cb1-003caf299ed2",
+				"d88dc86e-9c96-4197-8bfa-c3f19969cb21",
+				"f6f6c997-460e-453b-89b9-6b07edd98c68",
+				"87375114-cf7b-4e89-ac79-15fc248f3235",
+				"de84f792-0316-4a2d-a102-74a4d6088401",
+				"49925a29-851a-4d16-9c78-03cdb4860e69",
+				"e74b90de-3cf5-4532-9d46-28d9376f9deb",
+				"5814f329-5ca0-4778-8150-07767bd7072f",
+				"52f3b93a-295d-4a72-86cd-0a2034937e6f",
+				"084fb4c3-bd5d-450c-91b4-c452f4affdc3",
+				"db4abe43-774f-4870-adc8-59b5832a8a23",
+				"a9b9d0cc-f869-404a-bc32-8053de9c8a88",
+				"c2576e9d-9bcc-42e6-ad44-26c16449b5cb",
+				"753e05be-fcca-4856-9a9e-3f7408a41418",
+				"c49b2899-723b-4c83-8b02-af4c5b8ebe44",
+				"880e0bf7-ab2a-4735-844d-824c5390fa5d",
+				"a29b7a4e-df7a-4078-948b-6ca30c9ec391",
+				"e8ca1935-6b1e-49e9-b48d-aa4a3bfb5e01",
+				"98d186fa-ef69-4515-8cf3-04fd422efa52",
+				"6fde5163-ec19-43ac-8980-113508f08c97",
+				"2d458bc1-e6c0-4e50-a9fa-c9b755020e00",
+				"b1f251f3-3512-4c6f-bc5d-98f11ad9a7e0"
 			]
 		},
 		{
 			"uuid": "dfb16c37-5d83-4aaf-9727-c37de87389e2",
 			"title": "Doing",
 			"tasks": [
-				"4a6fe17e-276d-439a-8611-dc6d26d75b99"
+				"b63669f3-6340-4af7-8617-64d34ddb4d9d"
 			]
 		},
 		{
 			"uuid": "d12486cb-368f-4b43-92ac-c83292ee656f",
 			"title": "Done",
-			"tasks": []
+			"tasks": [
+				"4a6fe17e-276d-439a-8611-dc6d26d75b99",
+				"a25b68a5-86bb-40fa-90ae-64f163b4371a",
+				"60df4125-6dbd-49fc-9d3f-a6166d9f1b46",
+				"3f066d09-4cc2-4561-a7d9-86d80125c5af",
+				"ec362edf-825a-48cf-b1e2-365373f2723b",
+				"370378cb-d98b-4618-a5e0-90118c0cdb75"
+			]
 		}
 	],
 	"tasks": [
 		{
 			"uuid": "7c20c304-e129-4e64-999f-e65fc1c5ca2f",
 			"title": "BlockGrid",
-			"description": "",
+			"description": "Level is a width x length grid of blocks; everything else looks up cells here.",
 			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
-			"steps": []
+			"steps": [
+				{
+					"details": "Block types: empty, ground, wall, spawn, end",
+					"done": false
+				},
+				{
+					"details": "Convert grid index <-> world position",
+					"done": false
+				},
+				{
+					"details": "Work out which cells the player covers",
+					"done": false
+				}
+			]
 		},
 		{
 			"uuid": "4a6fe17e-276d-439a-8611-dc6d26d75b99",
 			"title": "Rolling",
+			"description": "Player tips over its edge in all four directions.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": [
+				{
+					"details": "Roll animation around the bottom edge",
+					"done": true
+				},
+				{
+					"details": "Swap side sizes after a roll",
+					"done": true
+				},
+				{
+					"details": "Ignore input while rolling",
+					"done": true
+				},
+				{
+					"details": "Tests for the side swap",
+					"done": true
+				}
+			]
+		},
+		{
+			"uuid": "b63669f3-6340-4af7-8617-64d34ddb4d9d",
+			"title": "Roll Check",
+			"description": "Zig: a roll into a wall is refused and does not count as a move.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": [
+				{
+					"details": "Detect a wall while rolling South",
+					"done": true
+				},
+				{
+					"details": "Check all four directions (only South's pivot is used now)",
+					"done": false
+				},
+				{
+					"details": "Blocked roll must not swap the side sizes",
+					"done": false
+				},
+				{
+					"details": "Blocked roll ends back on the starting cell",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "75cf7e5f-b7f4-4e0b-b9f3-fbafcdc26665",
+			"title": "Falling",
+			"description": "Player falls when no covered cell has ground, tumbles in the last roll direction, then resets.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": [
+				{
+					"details": "Detect no ground under the player",
+					"done": false
+				},
+				{
+					"details": "Fall animation",
+					"done": false
+				},
+				{
+					"details": "Reset below the fall limit",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "20113984-bcf9-4ef2-91af-57273315c866",
+			"title": "Reset player",
+			"description": "Back to spawn with original size, orientation and effects.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "acadd995-cdad-4be0-8062-4fcd265f8b5c",
+			"title": "Level loading",
+			"description": "Port the level format, see ../assets/levels/new_world_format.txt.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": [
+				{
+					"details": "Size, player size, spawn, end, blocks, light",
+					"done": false
+				},
+				{
+					"details": "Bring over levels zero and one",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "565095eb-d88c-4305-b5f2-1333fa45b3b5",
+			"title": "Spawn point",
+			"description": "Player starts on the level's spawn cell(s).",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "5f5bdeaa-7e4a-42fe-8d66-390e120ab2a3",
+			"title": "Goal block",
+			"description": "Reaching the end cell(s) finishes the level. Never finished in Zig.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "2f5e2640-204c-450e-b376-d02c9e71d9df",
+			"title": "Move counter",
+			"description": "Count successful rolls only.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "ac487b56-2374-4e99-be58-c22fda720695",
+			"title": "Follow camera",
+			"description": "Zig values: distance 12, pitch 50, yaw 60.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "d7a70a63-a718-4b59-9cb1-003caf299ed2",
+			"title": "Top-down view",
+			"description": "Hold a key to look at the level from above.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "d88dc86e-9c96-4197-8bfa-c3f19969cb21",
+			"title": "Hide player key",
+			"description": "Hold a key to see through the player (mask shader in Zig).",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "f6f6c997-460e-453b-89b9-6b07edd98c68",
+			"title": "Track player sides",
+			"description": "Know which of the 6 faces is on the ground after each roll. Effects need this.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "87375114-cf7b-4e89-ac79-15fc248f3235",
+			"title": "Pick up effects",
+			"description": "Effects lie on the floor and stick to the side that touches them.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "de84f792-0316-4a2d-a102-74a4d6088401",
+			"title": "Effect: Dash",
+			"description": "Slides on in the roll direction after landing, stops at walls. Zig distance: 3; README says 2, decide.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "49925a29-851a-4d16-9c78-03cdb4860e69",
+			"title": "Effect: Armor",
+			"description": "Survive spikes on the armored side.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": [
+				{
+					"details": "Single-use version",
+					"done": false
+				},
+				{
+					"details": "Permanent version",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "e74b90de-3cf5-4532-9d46-28d9376f9deb",
+			"title": "Effect: Portal",
+			"description": "Pass through certain blocks.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "5814f329-5ca0-4778-8150-07767bd7072f",
+			"title": "Block: Spikes",
+			"description": "Kills the player unless the touching side has armor.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "52f3b93a-295d-4a72-86cd-0a2034937e6f",
+			"title": "Block: Weak floor",
+			"description": "Disappears after the player steps off it.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "084fb4c3-bd5d-450c-91b4-c452f4affdc3",
+			"title": "Block: Confusion",
+			"description": "Slightly hidden, reverses the controls for a while, visible once stepped on.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "db4abe43-774f-4870-adc8-59b5832a8a23",
+			"title": "Block: Moving",
+			"description": "Moving blocks / barriers.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "a9b9d0cc-f869-404a-bc32-8053de9c8a88",
+			"title": "Checkpoints",
+			"description": "For long levels, instead of undo.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "c2576e9d-9bcc-42e6-ad44-26c16449b5cb",
+			"title": "Crown system",
+			"description": "1: finished, 2: within a move range, 3: our route, 5 (secret): shorter than our route.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "753e05be-fcca-4856-9a9e-3f7408a41418",
+			"title": "Level select",
+			"description": "Levels grouped into tiers; enough crowns unlock the next tier.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "c49b2899-723b-4c83-8b02-af4c5b8ebe44",
+			"title": "Main menu",
+			"description": "",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": [
+				{
+					"details": "Start",
+					"done": false
+				},
+				{
+					"details": "Quit (placeholder in Zig)",
+					"done": false
+				},
+				{
+					"details": "Settings (placeholder in Zig)",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "880e0bf7-ab2a-4735-844d-824c5390fa5d",
+			"title": "Pause menu",
 			"description": "",
 			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
 			"steps": []
 		},
 		{
-			"uuid": "b63669f3-6340-4af7-8617-64d34ddb4d9d",
-			"title": "Roll Check",
+			"uuid": "a29b7a4e-df7a-4078-948b-6ca30c9ec391",
+			"title": "In-game overlay",
 			"description": "",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": [
+				{
+					"details": "Move count",
+					"done": false
+				},
+				{
+					"details": "Which effect is on which side",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "e8ca1935-6b1e-49e9-b48d-aa4a3bfb5e01",
+			"title": "Keybind menu",
+			"description": "Rebind keys and save them.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "98d186fa-ef69-4515-8cf3-04fd422efa52",
+			"title": "Level editor",
+			"description": "",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": [
+				{
+					"details": "Place / remove blocks with the mouse",
+					"done": false
+				},
+				{
+					"details": "Pick block type",
+					"done": false
+				},
+				{
+					"details": "Set spawn and end",
+					"done": false
+				},
+				{
+					"details": "Clear level",
+					"done": false
+				},
+				{
+					"details": "Save / load / switch level",
+					"done": false
+				},
+				{
+					"details": "Free-fly camera",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "6fde5163-ec19-43ac-8980-113508f08c97",
+			"title": "Block and player models",
+			"description": "Bring over ../assets/models: ground, wall, spawn, colored blocks, player.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "2d458bc1-e6c0-4e50-a9fa-c9b755020e00",
+			"title": "Outline + lighting look",
+			"description": "Zig used normal, ambient and outline shaders plus a moving light.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "b1f251f3-3512-4c6f-bc5d-98f11ad9a7e0",
+			"title": "Maybe: free camera",
+			"description": "Hotkey to detach the camera and look around the level.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "a25b68a5-86bb-40fa-90ae-64f163b4371a",
+			"title": "Roll input",
+			"description": "WASD and arrow keys.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "60df4125-6dbd-49fc-9d3f-a6166d9f1b46",
+			"title": "Player size in editor",
+			"description": "Set the three side lengths in the inspector; mesh and collision follow.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "3f066d09-4cc2-4561-a7d9-86d80125c5af",
+			"title": "Wall scene",
+			"description": "Wall with mesh and collision, placed by hand in the test level.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "ec362edf-825a-48cf-b1e2-365373f2723b",
+			"title": "Test level",
+			"description": "Floor, light, fixed camera, player and one wall.",
+			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
+			"steps": []
+		},
+		{
+			"uuid": "370378cb-d98b-4618-a5e0-90118c0cdb75",
+			"title": "Test runner",
+			"description": "Headless runner in tests/.",
 			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
 			"steps": []
 		}

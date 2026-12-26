@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b0guyxyykrc6"]
 
 [ext_resource type="Script" uid="uid://bjsqxmi7a8pdo" path="res://scripts/player.gd" id="1_cvunv"]
+[ext_resource type="Script" uid="uid://cwdys7otwt4rf" path="res://scripts/size_manager.gd" id="2_sizem"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w7c3h"]
 albedo_color = Color(0.09744012, 0.04617083, 1, 1)
@@ -14,11 +15,44 @@ size = Vector3(1, 2, 1)
 resource_local_to_scene = true
 size = Vector3(1, 2, 1)
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=499990157]
+[sub_resource type="BoxShape3D" id="BoxShape3D_o7tup"]
+size = Vector3(1.3, 6, 1.3)
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=499990157 node_paths=PackedStringArray("ACTIVE_CAMERA")]
 script = ExtResource("1_cvunv")
+ROLL_DURATION = 0.01
+CAMERA_SMOOTHING = 0.01
+ACTIVE_CAMERA = NodePath("CameraController/CameraTargetTopDown/CamTopDown")
+ROLL_COLLISION_DELTA = 1
+
+[node name="SizeManager" type="Node3D" parent="." unique_id=95650660]
+script = ExtResource("2_sizem")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=377396492]
 mesh = SubResource("BoxMesh_cvunv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2010677337]
 shape = SubResource("BoxShape3D_cvunv")
+
+[node name="CameraController" type="Node3D" parent="." unique_id=640804100]
+top_level = true
+
+[node name="CameraTarget" type="Node3D" parent="CameraController" unique_id=1214370942]
+transform = Transform3D(0.6899546, 0.21891868, -0.6899545, -0.03667432, 0.96251804, 0.26872712, 0.7229229, -0.16010596, 0.6721222, -8.528292, 5.8151817, 8.4311)
+
+[node name="CamTurned" type="Camera3D" parent="CameraController/CameraTarget" unique_id=1498826796]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="CameraTargetTopDown" type="Node3D" parent="CameraController" unique_id=1318649636]
+transform = Transform3D(1.0000001, 0, 0, 0, -4.3711392e-08, 0.99999994, 0, -1.0000001, -4.3711385e-08, 0, 6.38, 0)
+
+[node name="CamTopDown" type="Camera3D" parent="CameraController/CameraTargetTopDown" unique_id=214585279]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+current = true
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1538848018]
+top_level = true
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=787898555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.031220853, 0, 0.0234057)
+shape = SubResource("BoxShape3D_o7tup")
