@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://brbh5xayta6wc"]
 
 [ext_resource type="PackedScene" uid="uid://b0guyxyykrc6" path="res://scenes/character_body_3d.tscn" id="1_2q6dc"]
+[ext_resource type="PackedScene" uid="uid://b3aqf0ouidpy4" path="res://scenes/Wall.tscn" id="2_w7c3h"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_cvunv"]
 
@@ -9,18 +10,19 @@ size = Vector2(15.84, 16.245)
 
 [node name="Level" type="Node3D" unique_id=400765462]
 
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1476979035]
+transform = Transform3D(0.0042133336, 0.26043877, -0.96548116, 0.027340794, 0.96509886, 0.26045492, 0.99961734, -0.027494404, -0.0030543192, -2.62925, 1, -0.780056)
+current = true
+fov = 123.75
+
 [node name="CharacterBody3D" parent="." unique_id=499990157 instance=ExtResource("1_2q6dc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9972614, 0)
 ROLL_DURATION = 0.495
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1476979035]
-transform = Transform3D(0.83205, -0.14825, 0.534522, 0, 0.963624, 0.267261, -0.5547, -0.222375, 0.801784, 4, 3, 6)
-current = true
-
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=84143813]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1658539990]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.002738595, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.002738595, 1)
 shape = SubResource("WorldBoundaryShape3D_cvunv")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1014385138]
@@ -30,3 +32,6 @@ mesh = SubResource("QuadMesh_cthcg")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2033411089]
 transform = Transform3D(0.894427, 0.358569, -0.267261, 0, 0.597614, 0.801784, 0.447214, -0.717137, 0.534522, -2, 6, 4)
 shadow_enabled = true
+
+[node name="Wall" parent="." unique_id=1194076664 instance=ExtResource("2_w7c3h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052090645, 0.4972614, -1.4972796)

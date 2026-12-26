@@ -16,7 +16,7 @@ func _init() -> void:
 			if not String(m.name).begins_with("test_"):
 				continue
 			var r = inst.call(m.name)
-			if r == true:
+			if r is bool and r:
 				passed += 1
 				print("PASS ", f, "::", m.name)
 			else:

@@ -1,33 +1,33 @@
 @tool
 extends CharacterBody3D
 @export var side_north := 1:
-		set(value):
-				side_north = value
-				_apply_size()
+	set(value):
+		side_north = value
+		_apply_size()
 @export var side_east := 1:
-		set(value):
-				side_east = value
-				_apply_size()
+	set(value):
+		side_east = value
+		_apply_size()
 @export var side_vertical := 2:
-		set(value):
-				side_vertical = value
-				_apply_size()
+	set(value):
+		side_vertical = value
+		_apply_size()
 
 @export var ROLL_DURATION :float = 1.0
 var twin: Tween
 var anim_start_transform: Transform3D
 enum Direction {North,East,West,South}
 func _apply_size() -> void:
-		if !Engine.is_editor_hint(): return
-		if not is_node_ready():
-				return
-		var s := Vector3(side_east, side_vertical, side_north)
-		$MeshInstance3D.mesh.size = s
-		$CollisionShape3D.shape.size = s
+	if !Engine.is_editor_hint(): return
+	if not is_node_ready():
+		return
+	var s := Vector3(side_east, side_vertical, side_north)
+	$MeshInstance3D.mesh.size = s
+	$CollisionShape3D.shape.size = s
 
 
 func _ready() -> void:
-		_apply_size()
+	_apply_size()
 
 func _physics_process(dt: float) -> void:
 	if Engine.is_editor_hint(): return
@@ -53,20 +53,34 @@ func _on_roll_finished(dir:Direction) -> void:
 
 func _roll_trigger(dir:Direction) ->void:
 	if twin == null or !twin.is_running():
-			twin = create_tween()
-			anim_start_transform = transform
-			twin.finished.connect(_on_roll_finished.bind(dir))
-			twin.tween_method(roll.bind(dir),0.0,90.0,ROLL_DURATION)
+		twin = create_tween()
+		anim_start_transform = transform
+		var angle  = 90- get_roll_collision_angle(dir)
+		print(angle)
+		twin.finished.connect(_on_roll_finished.bind(dir))
+		twin.tween_method(roll.bind(dir),0.0,angle,ROLL_DURATION)
 	
+func get_roll_collision_angle(dir:Direction) -> int:
+	var pivot := anim_start_transform.origin + Vector3(0, -side_vertical / 2.0, side_north / 2.0)
+	for val in range(0,90,10):
+			transform = anim_start_transform.translated(-pivot).rotated(Vector3.RIGHT, deg_to_rad(val)).translated(pivot)
+			var shape := PhysicsShapeQueryParameters3D.new()
+			shape.shape = $"CollisionShape3D".shape
+			shape.transform = transform
+			shape.exclude = [get_rid(),$"../StaticBody3D".get_rid()]
+			var got := get_world_3d().direct_space_state.intersect_shape(shape)
+			if len(got) != 0:
+				return val
+	return 0
 func roll(val: float,dir: Direction) -> void:
 	match dir:
-		Direction.South:	
+		Direction.South:
 			var pivot := anim_start_transform.origin + Vector3(0, -side_vertical / 2.0, side_north / 2.0)
 			transform = anim_start_transform.translated(-pivot).rotated(Vector3.RIGHT, deg_to_rad(val)).translated(pivot)
 		Direction.North:
 			var pivot := anim_start_transform.origin + Vector3(0, -side_vertical / 2.0, -side_north / 2.0)
 			transform = anim_start_transform.translated(-pivot).rotated(Vector3.RIGHT, deg_to_rad(-val)).translated(pivot)
-		Direction.East:	
+		Direction.East:
 			var pivot := anim_start_transform.origin + Vector3(side_east/2.0, -side_vertical / 2.0,0)
 			transform = anim_start_transform.translated(-pivot).rotated(Vector3.FORWARD, deg_to_rad(val)).translated(pivot)
 		Direction.West:
