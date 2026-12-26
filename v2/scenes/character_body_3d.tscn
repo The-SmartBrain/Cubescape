@@ -2,8 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bjsqxmi7a8pdo" path="res://scripts/player.gd" id="1_cvunv"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w7c3h"]
+albedo_color = Color(0.09744012, 0.04617083, 1, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_cvunv"]
 resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_w7c3h")
 size = Vector3(1, 2, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cvunv"]

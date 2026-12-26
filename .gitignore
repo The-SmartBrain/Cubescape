@@ -3,3 +3,7 @@
 zig-out/
 *.o
 .codex
+/.agents/skills/duck
+/.agents/skills/duck
+/.claude/skills/duck
+/skills-lock.json
