@@ -25,5 +25,5 @@ func _apply_size() -> void:
 		return
 	var s := Vector3(side_east, side_vertical, side_north)
 	$"../MeshInstance3D".mesh.size = s
-	$"../CollisionShape3D".shape.size = s
+	$"../CollisionShape3D".shape.size = s * 0.995
 	$"../Area3D/CollisionShape3D2".shape.size = Vector3(side_east*1.3,side_vertical*3,side_north*1.3)

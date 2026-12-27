@@ -17,6 +17,7 @@ var side_vertical := 2
 @export var ROLL_COLLISION_DELTA : int = 3: #The step of the collision detection function for rolling. In Degrees
 	set(value):
 		ROLL_COLLISION_DELTA = max(1,value)
+@export var FALL_SPEED:float = 2
 var twin: Tween
 var anim_start_transform: Transform3D
 enum Direction {North,East,West,South}
@@ -82,7 +83,7 @@ func get_roll_collision_angle(dir:Direction) -> int:
 	var shape := PhysicsShapeQueryParameters3D.new()
 	shape.shape = $"CollisionShape3D".shape.duplicate()
 	shape.shape.size -= Vector3.ONE*0.01 # reduce the size a bit too avoid false collisions
-	shape.exclude = [get_rid(),$"../StaticBody3D".get_rid()]
+	shape.exclude = [get_rid()]
 	for val in range(0,90,ROLL_COLLISION_DELTA):
 			transform_function.call(val)
 			shape.transform = transform
@@ -103,7 +104,9 @@ func _ready() -> void:
 	$Area3D.position = position
 	$Area3D.body_exited.connect(_on_exited_deadzone)
 
-func _physics_process(_dt: float) -> void:
+func _physics_process(dt: float) -> void:
+	move_and_collide(Vector3.DOWN*dt*FALL_SPEED)
+	
 	if Input.is_action_just_pressed("roll north"):
 		_roll_trigger(Direction.North)
 	elif Input.is_action_just_pressed("roll south"):
@@ -115,3 +118,4 @@ func _physics_process(_dt: float) -> void:
 	
 	$"CameraController".position.x = lerp($"CameraController".position.x,$Area3D.position.x,CAMERA_SMOOTHING)
 	$"CameraController".position.z = lerp($"CameraController".position.z,$Area3D.position.z,CAMERA_SMOOTHING)
+	

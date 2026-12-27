@@ -12,14 +12,10 @@
 			"title": "Todo",
 			"tasks": [
 				"7c20c304-e129-4e64-999f-e65fc1c5ca2f",
-				"75cf7e5f-b7f4-4e0b-b9f3-fbafcdc26665",
-				"20113984-bcf9-4ef2-91af-57273315c866",
 				"acadd995-cdad-4be0-8062-4fcd265f8b5c",
-				"565095eb-d88c-4305-b5f2-1333fa45b3b5",
 				"5f5bdeaa-7e4a-42fe-8d66-390e120ab2a3",
 				"2f5e2640-204c-450e-b376-d02c9e71d9df",
 				"ac487b56-2374-4e99-be58-c22fda720695",
-				"d7a70a63-a718-4b59-9cb1-003caf299ed2",
 				"d88dc86e-9c96-4197-8bfa-c3f19969cb21",
 				"f6f6c997-460e-453b-89b9-6b07edd98c68",
 				"87375114-cf7b-4e89-ac79-15fc248f3235",
@@ -47,7 +43,8 @@
 			"uuid": "dfb16c37-5d83-4aaf-9727-c37de87389e2",
 			"title": "Doing",
 			"tasks": [
-				"b63669f3-6340-4af7-8617-64d34ddb4d9d"
+				"75cf7e5f-b7f4-4e0b-b9f3-fbafcdc26665",
+				"20113984-bcf9-4ef2-91af-57273315c866"
 			]
 		},
 		{
@@ -59,7 +56,10 @@
 				"60df4125-6dbd-49fc-9d3f-a6166d9f1b46",
 				"3f066d09-4cc2-4561-a7d9-86d80125c5af",
 				"ec362edf-825a-48cf-b1e2-365373f2723b",
-				"370378cb-d98b-4618-a5e0-90118c0cdb75"
+				"370378cb-d98b-4618-a5e0-90118c0cdb75",
+				"b63669f3-6340-4af7-8617-64d34ddb4d9d",
+				"565095eb-d88c-4305-b5f2-1333fa45b3b5",
+				"d7a70a63-a718-4b59-9cb1-003caf299ed2"
 			]
 		}
 	],
@@ -120,15 +120,15 @@
 				},
 				{
 					"details": "Check all four directions (only South's pivot is used now)",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Blocked roll must not swap the side sizes",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Blocked roll ends back on the starting cell",
-					"done": false
+					"done": true
 				}
 			]
 		},
@@ -140,7 +140,7 @@
 			"steps": [
 				{
 					"details": "Detect no ground under the player",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Fall animation",
@@ -148,7 +148,7 @@
 				},
 				{
 					"details": "Reset below the fall limit",
-					"done": false
+					"done": true
 				}
 			]
 		},
@@ -157,7 +157,16 @@
 			"title": "Reset player",
 			"description": "Back to spawn with original size, orientation and effects.",
 			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
-			"steps": []
+			"steps": [
+				{
+					"details": "Position, size and orientation",
+					"done": true
+				},
+				{
+					"details": "Effects (once they exist)",
+					"done": false
+				}
+			]
 		},
 		{
 			"uuid": "acadd995-cdad-4be0-8062-4fcd265f8b5c",

@@ -1,7 +1,9 @@
-[gd_scene format=3 uid="uid://b3aqf0ouidpy4"]
+[gd_scene format=3 uid="uid://djxr041geaytt"]
+
+[ext_resource type="Script" uid="uid://cv8tfeff3tqor" path="res://scripts/wall.gd" id="1_efbxx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w8frs"]
-albedo_color = Color(0.40893424, 1, 0.27364755, 1)
+albedo_color = Color(0.18566161, 1, 0.947738, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_6k1vx"]
 material = SubResource("StandardMaterial3D_w8frs")
@@ -9,6 +11,8 @@ material = SubResource("StandardMaterial3D_w8frs")
 [sub_resource type="BoxShape3D" id="BoxShape3D_efbxx"]
 
 [node name="Wall" type="Node3D" unique_id=1194076664]
+script = ExtResource("1_efbxx")
+block_type = 1
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=67206054]
 
