@@ -2,6 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://b0guyxyykrc6" path="res://scenes/character_body_3d.tscn" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://bdcrpxeep4052" path="res://scripts/level.gd" id="1_w8frs"]
+[ext_resource type="Shader" path="res://shaders/grid.gdshader" id="3_grid"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_grid"]
+shader = ExtResource("3_grid")
+shader_parameter/line_color = Color(0.05, 0.06, 0.08, 0.8)
+shader_parameter/line_width = 0.04
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_grid"]
+material = SubResource("ShaderMaterial_grid")
+size = Vector2(10, 10)
 
 [node name="Level" type="Node3D" unique_id=400765462]
 script = ExtResource("1_w8frs")
@@ -16,3 +26,8 @@ FALL_SPEED = 20.0
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2033411089]
 transform = Transform3D(0.894427, 0.358569, -0.267261, 0, 0.597614, 0.801784, 0.447214, -0.717137, 0.534522, -2, 6, 4)
 shadow_enabled = true
+
+[node name="Grid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.005, 4.5)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_grid")

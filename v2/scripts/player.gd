@@ -4,7 +4,8 @@ extends CharacterBody3D
 var side_north := 1
 var side_east := 1
 var side_vertical := 2
-
+var standing_on  : Array[StaticBody3D]
+			
 @export var ROLL_DURATION :float = 0.85
 @export var CAMERA_SMOOTHING  :float = 0.05
 @export var ACTIVE_CAMERA: Camera3D:
@@ -63,6 +64,8 @@ func _on_roll_finished(dir:Direction) -> void:
 			side_east ^= side_vertical
 			side_vertical ^= side_east
 			side_east ^= side_vertical
+		
+	get_blocks_standing_on()
 
 func _roll_trigger(dir:Direction) ->void:
 	if twin == null or !twin.is_running():
@@ -77,7 +80,38 @@ func _roll_trigger(dir:Direction) ->void:
 		else:
 			twin.finished.connect(_on_roll_finished.bind(dir))
 			twin.tween_method(roll.bind(dir),0.0,90,ROLL_DURATION)
-	
+
+func calc_grid_positions() -> Array[Vector2]:
+	var a = side_east
+	var b = side_north
+	var ul_corner = Vector2(position.x-a/2.0,position.z+b/2.0)
+	var lr_corner = Vector2(position.x+a/2.0,position.z-b/2.0)
+	var x = ul_corner.x + 0.5
+	var z = ul_corner.y + 0.5 -1
+	var list : Array[Vector2] 
+	while (z >= lr_corner.y):
+		while (x <= lr_corner.x) :
+			list.append(Vector2(x,z))
+			x += 1.0
+		x = ul_corner.x +0.5
+		z -= 1
+		
+	print(list)
+	return list
+func get_blocks_standing_on() -> void:
+	var list = calc_grid_positions()
+	var space_state = get_world_3d().direct_space_state
+	var results  : Array[StaticBody3D]
+	for center in list: 
+		var from = Vector3(center.x,position.y,center.y)
+		var to = from
+		to.y -= 3
+		var query = PhysicsRayQueryParameters3D.create(from,to)
+		query.exclude = [self]
+		var result : Dictionary= space_state.intersect_ray(query)
+		results.append(result.get("collider"))
+	standing_on = results
+
 func get_roll_collision_angle(dir:Direction) -> int:
 	var transform_function = _dir_2_func.get(dir)
 	var shape := PhysicsShapeQueryParameters3D.new()
@@ -103,6 +137,7 @@ func _ready() -> void:
 	side_vertical = $SizeManager.side_vertical
 	$Area3D.position = position
 	$Area3D.body_exited.connect(_on_exited_deadzone)
+	get_blocks_standing_on()
 
 func _physics_process(dt: float) -> void:
 	move_and_collide(Vector3.DOWN*dt*FALL_SPEED)
@@ -115,7 +150,7 @@ func _physics_process(dt: float) -> void:
 		_roll_trigger(Direction.East)
 	elif Input.is_action_just_pressed("roll west"):
 		_roll_trigger(Direction.West)
-	
+
 	$"CameraController".position.x = lerp($"CameraController".position.x,$Area3D.position.x,CAMERA_SMOOTHING)
 	$"CameraController".position.z = lerp($"CameraController".position.z,$Area3D.position.z,CAMERA_SMOOTHING)
 	
