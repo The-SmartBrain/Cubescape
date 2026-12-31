@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjsqxmi7a8pdo" path="res://scripts/player.gd" id="1_cvunv"]
 [ext_resource type="Script" uid="uid://cwdys7otwt4rf" path="res://scripts/size_manager.gd" id="2_sizem"]
+[ext_resource type="Script" uid="uid://di4jndn40764m" path="res://scripts/follow_cam.gd" id="3_nr340"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w7c3h"]
 albedo_color = Color(0.09744012, 0.04617083, 1, 1)
@@ -48,13 +49,20 @@ shape = SubResource("BoxShape3D_cvunv")
 top_level = true
 
 [node name="CameraTarget" type="Node3D" parent="CameraController" unique_id=1214370942]
-transform = Transform3D(0.6899546, 0.21891868, -0.6899545, -0.03667432, 0.96251804, 0.26872712, 0.7229229, -0.16010596, 0.6721222, -8.528292, 5.8151817, 8.4311)
+transform = Transform3D(-0.88294756, 0.35963607, -0.30177042, 0, 0.6427877, 0.7660443, 0.46947148, 0.6763772, -0.5675477, -1.7200918, 4.366453, -3.2350223)
+script = ExtResource("3_nr340")
+yaw = 208.0
+distance = 5.7
 
 [node name="CamTurned" type="Camera3D" parent="CameraController/CameraTarget" unique_id=1498826796]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999994, 0, 0, 0)
 
 [node name="CameraTargetTopDown" type="Node3D" parent="CameraController" unique_id=1318649636]
-transform = Transform3D(1.0000001, 0, 0, 0, -4.3711392e-08, 0.99999994, 0, -1.0000001, -4.3711385e-08, 0, 6.38, 0)
+transform = Transform3D(-0.7660446, 0.64278764, 2.8097135e-08, 0, -4.3711392e-08, 0.99999994, 0.64278764, 0.7660446, 3.3484866e-08, 0, 9.1, 0)
+script = ExtResource("3_nr340")
+pitch = -90.0
+yaw = 220.0
+distance = 9.1
 
 [node name="CamTopDown" type="Camera3D" parent="CameraController/CameraTargetTopDown" unique_id=214585279]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

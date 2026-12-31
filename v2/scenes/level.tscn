@@ -2,9 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://b0guyxyykrc6" path="res://scenes/character_body_3d.tscn" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://bdcrpxeep4052" path="res://scripts/level.gd" id="1_w8frs"]
-[ext_resource type="Shader" path="res://shaders/grid.gdshader" id="3_grid"]
+[ext_resource type="Shader" uid="uid://b76o0nq0b2syx" path="res://shaders/grid.gdshader" id="3_grid"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_grid"]
+render_priority = 0
 shader = ExtResource("3_grid")
 shader_parameter/line_color = Color(0.05, 0.06, 0.08, 0.8)
 shader_parameter/line_width = 0.04
@@ -27,7 +28,31 @@ FALL_SPEED = 20.0
 transform = Transform3D(0.894427, 0.358569, -0.267261, 0, 0.597614, 0.801784, 0.447214, -0.717137, 0.534522, -2, 6, 4)
 shadow_enabled = true
 
-[node name="Grid" type="MeshInstance3D" parent="."]
+[node name="Grid" type="MeshInstance3D" parent="." unique_id=2118039339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.005, 4.5)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_grid")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=643305908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.384588)
+pixel_size = 0.05
+billboard = 1
+text = "Z+"
+
+[node name="Label3D" type="Label3D" parent="Label3D" unique_id=774153232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.041239)
+pixel_size = 0.05
+billboard = 1
+text = "Z-"
+
+[node name="Label3D2" type="Label3D" parent="Label3D" unique_id=73398457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.99242, 0, -10.609425)
+pixel_size = 0.05
+billboard = 1
+text = "X+"
+
+[node name="Label3D3" type="Label3D" parent="Label3D" unique_id=1831375055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9002247, 0, -10.609425)
+pixel_size = 0.05
+billboard = 1
+text = "X-"

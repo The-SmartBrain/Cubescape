@@ -6,10 +6,10 @@ const Player := preload("res://scripts/player.gd")
 const LEVEL := preload("res://scenes/level.tscn")
 const SPAWN := Vector3(2, 1, 2)
 const OFFSET := {
-	Player.Direction.North: Vector3(0, 0, -1),
-	Player.Direction.South: Vector3(0, 0, 1),
-	Player.Direction.East: Vector3(1, 0, 0),
-	Player.Direction.West: Vector3(-1, 0, 0),
+	Player.Direction.South: Vector3(0, 0, -1),
+	Player.Direction.North: Vector3(0, 0, 1),
+	Player.Direction.West: Vector3(1, 0, 0),
+	Player.Direction.East: Vector3(-1, 0, 0),
 }
 
 var tree: SceneTree = Engine.get_main_loop()
@@ -86,7 +86,8 @@ func test_second_roll_is_ignored_while_rolling():
 	await _wait_for_roll()
 	var got := player.position
 	await _stop()
-	return true if _near(got, Vector3(6.5, 0.5, 5)) else "expected (6.5, 0.5, 5), got %s" % got
+	var expected: Vector3 = Vector3(5, 0.5, 5) + OFFSET[Player.Direction.East] * 1.5
+	return true if _near(got, expected) else "expected %s, got %s" % [expected, got]
 
 
 func test_player_falls_when_fully_off_any_edge():
@@ -107,20 +108,32 @@ func test_player_falls_when_fully_off_any_edge():
 func test_player_stays_up_when_half_over_the_edge():
 	await _start()
 	level.set_process(false)
-	await _place(Vector3(1, 1, 5))
-	await _roll(Player.Direction.West) # covers cells 0 and -1
-	await _frames(30)
-	var got := player.position
+	var result = true
+	for dir in OFFSET:
+		var start := _near_edge(dir)
+		await _place(start)
+		await _roll(dir) # covers the last cell and the one past the edge
+		await _frames(30)
+		var expected: Vector3 = start + OFFSET[dir] * 1.5 + Vector3.DOWN * 0.5
+		if not _near(player.position, expected):
+			result = "direction %s: expected %s, got %s" % [dir, expected, player.position]
+			break
 	await _stop()
-	return true if _near(got, Vector3(-0.5, 0.5, 5)) else "expected (-0.5, 0.5, 5), got %s" % got
+	return result
 
 
 func test_rolling_off_the_edge_respawns_at_spawn():
 	await _start()
-	await _roll(Player.Direction.West)
-	await _roll(Player.Direction.West)
-	await _frames(60)
-	var result = _check_at_spawn()
+	var result = true
+	for dir in OFFSET:
+		await _place(_near_edge(dir))
+		await _roll(dir)
+		await _roll(dir)
+		await _frames(60)
+		var check = _check_at_spawn()
+		if check is String:
+			result = "direction %s: %s" % [dir, check]
+			break
 	await _stop()
 	return result
 
@@ -187,6 +200,12 @@ func _place(pos: Vector3) -> void:
 	player.side_east = 1
 	player.side_vertical = 2
 	await _frames(15)
+
+
+# Standing one cell in from the edge that dir points at: 1 or 8 on that axis.
+func _near_edge(dir: Player.Direction) -> Vector3:
+	var offset: Vector3 = OFFSET[dir]
+	return Vector3(5, 1, 5) + offset * 3.5 - offset.abs() * 0.5
 
 
 func _roll(dir: Player.Direction) -> void:

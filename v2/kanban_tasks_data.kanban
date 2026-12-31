@@ -43,9 +43,7 @@
 			"tasks": [
 				"75cf7e5f-b7f4-4e0b-b9f3-fbafcdc26665",
 				"20113984-bcf9-4ef2-91af-57273315c866",
-				"ac487b56-2374-4e99-be58-c22fda720695",
-				"7c20c304-e129-4e64-999f-e65fc1c5ca2f",
-				"f66dba38-0ce7-42da-94a1-575cf4a5c689"
+				"7c20c304-e129-4e64-999f-e65fc1c5ca2f"
 			]
 		},
 		{
@@ -54,6 +52,7 @@
 			"tasks": [
 				"4a6fe17e-276d-439a-8611-dc6d26d75b99",
 				"a25b68a5-86bb-40fa-90ae-64f163b4371a",
+				"ac487b56-2374-4e99-be58-c22fda720695",
 				"60df4125-6dbd-49fc-9d3f-a6166d9f1b46",
 				"3f066d09-4cc2-4561-a7d9-86d80125c5af",
 				"ec362edf-825a-48cf-b1e2-365373f2723b",
@@ -69,7 +68,7 @@
 		{
 			"uuid": "7c20c304-e129-4e64-999f-e65fc1c5ca2f",
 			"title": "BlockGrid",
-			"description": "Level is a width x length grid of blocks; everything else looks up cells here.",
+			"description": "\n",
 			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
 			"steps": [
 				{
@@ -458,30 +457,6 @@
 			"description": "Headless runner in tests/.",
 			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
 			"steps": []
-		},
-		{
-			"uuid": "f66dba38-0ce7-42da-94a1-575cf4a5c689",
-			"title": "Highlight covered blocks",
-			"description": "Blocks under the player change color.",
-			"category": "da6e010e-fa9d-45ca-8ed1-d3e677329976",
-			"steps": [
-				{
-					"details": "Find the blocks under the player",
-					"done": true
-				},
-				{
-					"details": "Highlight material + on/off method on Block",
-					"done": false
-				},
-				{
-					"details": "Un-highlight blocks the player left",
-					"done": false
-				},
-				{
-					"details": "Correct during rolls and blocked rolls",
-					"done": false
-				}
-			]
 		},
 		{
 			"uuid": "db403fe3-5ac4-4b3f-a889-8ee221750365",

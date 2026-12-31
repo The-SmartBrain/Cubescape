@@ -38,17 +38,18 @@ func _opp_dir(dir:Direction) -> Direction:
 		
 
 func _roll_north(val:float) -> void:
-	var pivot := anim_start_transform.origin + Vector3(0, -side_vertical / 2.0, -side_north / 2.0)
-	transform = anim_start_transform.translated(-pivot).rotated(Vector3.RIGHT, deg_to_rad(-val)).translated(pivot)
-func _roll_south(val:float) -> void:
 	var pivot := anim_start_transform.origin + Vector3(0, -side_vertical / 2.0, side_north / 2.0)
 	transform = anim_start_transform.translated(-pivot).rotated(Vector3.RIGHT, deg_to_rad(val)).translated(pivot) 
+func _roll_south(val:float) -> void:
+	var pivot := anim_start_transform.origin + Vector3(0, -side_vertical / 2.0, -side_north / 2.0)
+	transform = anim_start_transform.translated(-pivot).rotated(Vector3.RIGHT, deg_to_rad(-val)).translated(pivot)
 func _roll_east(val: float) -> void:
-	var pivot := anim_start_transform.origin + Vector3(side_east/2.0, -side_vertical / 2.0,0)
-	transform = anim_start_transform.translated(-pivot).rotated(Vector3.FORWARD, deg_to_rad(val)).translated(pivot)
-func _roll_west(val:float) -> void:
 	var pivot := anim_start_transform.origin + Vector3(-side_east/2.0, -side_vertical / 2.0,0)
 	transform = anim_start_transform.translated(-pivot).rotated(Vector3.FORWARD, deg_to_rad(-val)).translated(pivot)
+func _roll_west(val:float) -> void:
+	var pivot := anim_start_transform.origin + Vector3(side_east/2.0, -side_vertical / 2.0,0)
+	transform = anim_start_transform.translated(-pivot).rotated(Vector3.FORWARD, deg_to_rad(val)).translated(pivot)
+
 
 func _on_exited_deadzone(body: Node3D)->void:
 		if body == $".":
