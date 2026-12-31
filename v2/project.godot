@@ -33,6 +33,7 @@ enabled=PackedStringArray("res://addons/at-icons/plugin.cfg", "res://addons/kanb
 Ground="Ground Block"
 Wall=""
 Spawnpoint=""
+Endpoint=""
 
 [input]
 

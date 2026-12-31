@@ -1,7 +1,7 @@
 extends Node3D
 class_name  Block
 
-enum BlockType {Ground,Wall,Spawnpoint}
+enum BlockType {Ground,Wall,Spawnpoint,Endpoint}
 @export var block_type: BlockType = BlockType.Ground:
 	set(val):
 		remove_from_group(BlockType.keys()[block_type])

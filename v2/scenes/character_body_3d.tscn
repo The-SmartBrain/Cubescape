@@ -49,13 +49,15 @@ shape = SubResource("BoxShape3D_cvunv")
 top_level = true
 
 [node name="CameraTarget" type="Node3D" parent="CameraController" unique_id=1214370942]
-transform = Transform3D(-0.88294756, 0.35963607, -0.30177042, 0, 0.6427877, 0.7660443, 0.46947148, 0.6763772, -0.5675477, -1.7200918, 4.366453, -3.2350223)
+transform = Transform3D(-0.90630776, 0.34618866, -0.24240384, 0, 0.5735765, 0.81915194, 0.42261824, 0.742404, -0.5198367, -2.5452406, 8.601096, -5.4582863)
 script = ExtResource("3_nr340")
-yaw = 208.0
-distance = 5.7
+pitch = -55.0
+yaw = 205.0
+distance = 10.5
 
 [node name="CamTurned" type="Camera3D" parent="CameraController/CameraTarget" unique_id=1498826796]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999994, 0, 0, 0)
+fov = 50.0
 
 [node name="CameraTargetTopDown" type="Node3D" parent="CameraController" unique_id=1318649636]
 transform = Transform3D(-0.7660446, 0.64278764, 2.8097135e-08, 0, -4.3711392e-08, 0.99999994, 0.64278764, 0.7660446, 3.3484866e-08, 0, 9.1, 0)

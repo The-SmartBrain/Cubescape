@@ -4,8 +4,8 @@ extends CharacterBody3D
 var side_north := 1
 var side_east := 1
 var side_vertical := 2
-var standing_on  : Array[StaticBody3D]
-			
+var standing_on  : Array[Node3D]
+signal won()
 @export var ROLL_DURATION :float = 0.85
 @export var CAMERA_SMOOTHING  :float = 0.05
 @export var ACTIVE_CAMERA: Camera3D:
@@ -54,6 +54,7 @@ func _roll_west(val:float) -> void:
 func _on_exited_deadzone(body: Node3D)->void:
 		if body == $".":
 			$Area3D.position = position
+
 func _on_roll_finished(dir:Direction) -> void:
 	twin = null
 	match dir:
@@ -66,14 +67,22 @@ func _on_roll_finished(dir:Direction) -> void:
 			side_vertical ^= side_east
 			side_east ^= side_vertical
 		
-	get_blocks_standing_on()
+	update_standing_on()
+
+func check_win() -> bool:
+	var nodes = get_tree().get_nodes_in_group(Block.BlockType.keys()[Block.BlockType.Endpoint])
+	if len(standing_on) == 0: return false
+	if len(nodes) != len(standing_on): return false
+	for node in nodes:
+		if !standing_on.has(node): return false
+	won.emit()
+	return true
 
 func _roll_trigger(dir:Direction) ->void:
 	if twin == null or !twin.is_running():
 		twin = create_tween()
 		anim_start_transform = transform
 		var angle  = get_roll_collision_angle(dir)
-		print(angle)
 		if (angle != 90):
 			angle = max(0,angle-ROLL_COLLISION_DELTA)
 			twin.tween_method(roll.bind(dir),0.0,angle,ROLL_DURATION/2)
@@ -96,13 +105,12 @@ func calc_grid_positions() -> Array[Vector2]:
 			x += 1.0
 		x = ul_corner.x +0.5
 		z -= 1
-		
-	print(list)
 	return list
-func get_blocks_standing_on() -> void:
+	
+func update_standing_on() -> void:
 	var list = calc_grid_positions()
 	var space_state = get_world_3d().direct_space_state
-	var results  : Array[StaticBody3D]
+	var results  : Array[Node3D]
 	for center in list: 
 		var from = Vector3(center.x,position.y,center.y)
 		var to = from
@@ -110,8 +118,10 @@ func get_blocks_standing_on() -> void:
 		var query = PhysicsRayQueryParameters3D.create(from,to)
 		query.exclude = [self]
 		var result : Dictionary= space_state.intersect_ray(query)
-		results.append(result.get("collider"))
+		if (result.is_empty()): continue
+		results.append(result.get("collider").get_parent())
 	standing_on = results
+	check_win()
 
 func get_roll_collision_angle(dir:Direction) -> int:
 	var transform_function = _dir_2_func.get(dir)
@@ -138,7 +148,6 @@ func _ready() -> void:
 	side_vertical = $SizeManager.side_vertical
 	$Area3D.position = position
 	$Area3D.body_exited.connect(_on_exited_deadzone)
-	get_blocks_standing_on()
 
 func _physics_process(dt: float) -> void:
 	move_and_collide(Vector3.DOWN*dt*FALL_SPEED)
