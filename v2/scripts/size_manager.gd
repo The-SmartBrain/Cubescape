@@ -20,9 +20,9 @@ func _ready() -> void:
 	_apply_size()
 
 func _apply_size() -> void:
-	if !Engine.is_editor_hint(): return
 	if not is_node_ready():
 		return
+	
 	var s := Vector3(side_east, side_vertical, side_north)
 	$"../MeshInstance3D".mesh.size = s
 	$"../CollisionShape3D".shape.size = s * 0.995

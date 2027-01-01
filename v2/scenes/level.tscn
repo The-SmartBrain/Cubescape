@@ -2,36 +2,23 @@
 
 [ext_resource type="PackedScene" uid="uid://b0guyxyykrc6" path="res://scenes/character_body_3d.tscn" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://bdcrpxeep4052" path="res://scripts/level.gd" id="1_w8frs"]
-[ext_resource type="Shader" uid="uid://b76o0nq0b2syx" path="res://shaders/grid.gdshader" id="3_grid"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_grid"]
-render_priority = 0
-shader = ExtResource("3_grid")
-shader_parameter/line_color = Color(0.05, 0.06, 0.08, 0.8)
-shader_parameter/line_width = 0.04
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_grid"]
-material = SubResource("ShaderMaterial_grid")
-size = Vector2(10, 10)
+[ext_resource type="PackedScene" uid="uid://28s0k4nhbu5q" path="res://scenes/grid_manager.tscn" id="3_w8frs"]
 
 [node name="Level" type="Node3D" unique_id=400765462]
 script = ExtResource("1_w8frs")
 
 [node name="Player" parent="." unique_id=499990157 instance=ExtResource("1_2q6dc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5020087, 1, 0)
-ROLL_DURATION = 0.355
+ROLL_DURATION = 0.37
 CAMERA_SMOOTHING = 0.06
 ROLL_COLLISION_DELTA = 3
-FALL_SPEED = 20.0
+FALL_SPEED = 20.295
+BOUNCE_BACK = 13.105
+ANIM_WEIGTH = 0.83
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2033411089]
 transform = Transform3D(0.894427, 0.358569, -0.267261, 0, 0.597614, 0.801784, 0.447214, -0.717137, 0.534522, -2, 6, 4)
 shadow_enabled = true
-
-[node name="Grid" type="MeshInstance3D" parent="." unique_id=2118039339]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.005, 4.5)
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_grid")
 
 [node name="Label3D" type="Label3D" parent="." unique_id=643305908]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.384588)
@@ -81,3 +68,30 @@ text = "WON!"
 horizontal_alignment = 1
 vertical_alignment = 1
 uppercase = true
+
+[node name="Label2" type="Label" parent="." unique_id=422263798]
+anchors_preset = -1
+anchor_left = 0.016
+anchor_top = 0.037
+anchor_right = 0.016
+anchor_bottom = 0.037
+offset_left = -5.4800014
+offset_top = -4.6399994
+offset_right = 93.52
+offset_bottom = 35.36
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.4117647, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "Moves: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="GridManager" parent="." unique_id=543638130 instance=ExtResource("3_w8frs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.005, 4.5)

@@ -12,7 +12,6 @@
 			"title": "Todo",
 			"tasks": [
 				"acadd995-cdad-4be0-8062-4fcd265f8b5c",
-				"2f5e2640-204c-450e-b376-d02c9e71d9df",
 				"d88dc86e-9c96-4197-8bfa-c3f19969cb21",
 				"f6f6c997-460e-453b-89b9-6b07edd98c68",
 				"87375114-cf7b-4e89-ac79-15fc248f3235",
@@ -40,7 +39,6 @@
 			"uuid": "dfb16c37-5d83-4aaf-9727-c37de87389e2",
 			"title": "Doing",
 			"tasks": [
-				"75cf7e5f-b7f4-4e0b-b9f3-fbafcdc26665",
 				"20113984-bcf9-4ef2-91af-57273315c866",
 				"7c20c304-e129-4e64-999f-e65fc1c5ca2f"
 			]
@@ -49,7 +47,9 @@
 			"uuid": "d12486cb-368f-4b43-92ac-c83292ee656f",
 			"title": "Done",
 			"tasks": [
+				"75cf7e5f-b7f4-4e0b-b9f3-fbafcdc26665",
 				"4a6fe17e-276d-439a-8611-dc6d26d75b99",
+				"2f5e2640-204c-450e-b376-d02c9e71d9df",
 				"a25b68a5-86bb-40fa-90ae-64f163b4371a",
 				"ac487b56-2374-4e99-be58-c22fda720695",
 				"60df4125-6dbd-49fc-9d3f-a6166d9f1b46",
@@ -145,7 +145,7 @@
 				},
 				{
 					"details": "Fall animation",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Reset below the fall limit",

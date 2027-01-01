@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://28s0k4nhbu5q"]
+
+[ext_resource type="Script" uid="uid://cqlpidn1ifmkc" path="res://scripts/grid_manager.gd" id="1_kl8jp"]
+[ext_resource type="PackedScene" uid="uid://0if3kf5g4w4s" path="res://scenes/grid.tscn" id="2_asofv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8j1xu"]
+size = Vector3(10, 0.1, 10)
+
+[node name="GridManager" type="Area3D" unique_id=543638130]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("1_kl8jp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1580729129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_8j1xu")
+
+[node name="Grid" parent="." unique_id=1937660350 instance=ExtResource("2_asofv")]

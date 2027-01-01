@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cx5tgrxbibw6y"]
+
+[ext_resource type="Script" uid="uid://ncmdoa4lq3y0" path="res://scripts/level_editor.gd" id="1_s7obj"]
+[ext_resource type="PackedScene" uid="uid://28s0k4nhbu5q" path="res://scenes/grid_manager.tscn" id="2_d8apj"]
+[ext_resource type="Script" uid="uid://bba7yfc584nvb" path="res://scripts/editor_cam.gd" id="3_d8apj"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_d8apj"]
+size = Vector3(0.5, 0.1, 0.5)
+
+[node name="LevelEditor" type="Node3D" unique_id=949479253]
+script = ExtResource("1_s7obj")
+
+[node name="GridManager" parent="." unique_id=543638130 instance=ExtResource("2_d8apj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.005, 4.5)
+
+[node name="RTSCamera" type="Camera3D" parent="." unique_id=673050353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.447813, 0)
+script = ExtResource("3_d8apj")
+rotation_clamping = Vector2(-80, 90)
+pan_on_screen_edge = false
+zoom_forward_backward = false
+min_zoom_height = -0.5
+max_zoom_height = 30.0
+metadata/_custom_type_script = "uid://j62gyrharham"
+
+[node name="RayCast3D" type="RayCast3D" parent="RTSCamera" unique_id=2102286868]
+exclude_parent = false
+target_position = Vector3(0, 0, -1000)
+collision_mask = 16
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="Picker" type="MeshInstance3D" parent="RTSCamera" unique_id=2030141414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006000042, 0)
+top_level = true
+mesh = SubResource("BoxMesh_d8apj")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=612828331]
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer" unique_id=585230680]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Crosshair" type="Label" parent="CanvasLayer/CenterContainer" unique_id=1994525314]
+layout_mode = 2
+text = "+"

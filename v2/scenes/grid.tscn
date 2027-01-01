@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://0if3kf5g4w4s"]
+
+[ext_resource type="Shader" uid="uid://b76o0nq0b2syx" path="res://shaders/grid.gdshader" id="1_t5fjg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_grid"]
+render_priority = 0
+shader = ExtResource("1_t5fjg")
+shader_parameter/line_color = Color(0.05, 0.06, 0.08, 0.8)
+shader_parameter/line_width = 0.04
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_grid"]
+material = SubResource("ShaderMaterial_grid")
+size = Vector2(10, 10)
+
+[node name="Grid" type="MeshInstance3D" unique_id=1937660350]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_grid")
