@@ -1,9 +1,6 @@
 extends RTSCamera
 signal block_placed(point: Vector3)
 signal block_removed(point: Vector3)
-func _ready():
-	super._ready()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _process(delta: float) -> void:
 	super._process(delta)

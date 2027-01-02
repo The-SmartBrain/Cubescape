@@ -18,24 +18,8 @@ func _ready() -> void:
 	$Player/SizeManager.side_vertical = side_vertical
 	$Player.won.connect(_on_won)
 	$Player.roll_done.connect(_on_roll_done)
-	_block(Vector3(3,0.5,3),BlockType.Wall)
-	_block(Vector3(5,0.5,3),BlockType.Wall)
-	_block(Vector3(2,-0.5,2),BlockType.Spawnpoint)
-	_block(Vector3(8,-0.5,8),BlockType.Endpoint)
-	_block(Vector3(8,-0.5,9),BlockType.Endpoint)
-	SpawnPoint = get_tree().get_first_node_in_group("Spawnpoint")
 
-	for x in range(10):
-		for  z in range(10):
-			if x == SpawnPoint.position.x and z == SpawnPoint.position.z :
-				continue 
-			if x == 8 and z == 8:
-				continue
-			if x == 8 and z == 9:
-				continue
-			_block(Vector3(x,-0.5,z),BlockType.Ground)
-	
-	_to_spawn_point()
+	#_to_spawn_point()
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle top down cam"):
 		$Player.ACTIVE_CAMERA = $Player/CameraController/CameraTargetTopDown/CamTopDown
