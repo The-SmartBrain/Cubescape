@@ -4,7 +4,7 @@ var move_count : int = 0:
 		move_count = val 
 		$Label2.text = "Moves:" + str(move_count)
 func _to_spawn_point() -> void:
-	$Player.reset(SpawnPoint.position,side_east,side_north,side_vertical)
+	$Player.reset(Vector3(SpawnPoint.x,0,SpawnPoint.y),side_east,side_north,side_vertical)
 
 func _on_won() -> void:
 	print("WON! Congrats")
@@ -21,7 +21,7 @@ func _ready() -> void:
 	for y in range(level_length):
 		for x in range(level_width):
 			$GridManager.put_block(Vector2i(x,y))
-	SpawnPoint = $GridManager.put_block(Vector2i(1,1),BlockType.Spawnpoint)
+	$GridManager.put_block(SpawnPoint,BlockType.Spawnpoint)
 	$GridManager.put_block(Vector2i(9,9),BlockType.Endpoint)
 	$GridManager.put_block(Vector2i(9,8),BlockType.Endpoint)
 	$GridManager.put_block(Vector2i(2,2),BlockType.Wall)

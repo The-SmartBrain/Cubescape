@@ -19,10 +19,10 @@ const type_2_scene = {BlockType.Ground: GROUND,BlockType.Wall: WALL,BlockType.Sp
 	set(val):
 		level_length= val
 		_apply_resize()
-var SpawnPoint: Node3D
 const side_east = 1
 const side_vertical = 2
 const side_north = 1
+var SpawnPoint := Vector2i(1,1)
 
 func _apply_resize():
 	pass
