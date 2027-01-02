@@ -25,7 +25,9 @@ const side_north = 1
 var SpawnPoint := Vector2i(1,1)
 
 func _apply_resize():
-	pass
+	if !is_node_ready(): return
+	$GridManager.width = level_width
+	$GridManager.length = level_length
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

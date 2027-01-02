@@ -7,10 +7,6 @@ func _on_block_removed(point: Vector3):
 	var p := Vector2i(roundi(point.x),roundi(point.z))
 	$GridManager.put_block(p,BlockType.Empty)
 
-func _apply_resize():
-	if !is_node_ready(): return
-	$GridManager.width = level_width
-	$GridManager.length = level_length
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
