@@ -18,8 +18,16 @@ func _ready() -> void:
 	$Player/SizeManager.side_vertical = side_vertical
 	$Player.won.connect(_on_won)
 	$Player.roll_done.connect(_on_roll_done)
+	for y in range(level_length):
+		for x in range(level_width):
+			$GridManager.put_block(Vector2i(x,y))
+	SpawnPoint = $GridManager.put_block(Vector2i(1,1),BlockType.Spawnpoint)
+	$GridManager.put_block(Vector2i(9,9),BlockType.Endpoint)
+	$GridManager.put_block(Vector2i(9,8),BlockType.Endpoint)
+	$GridManager.put_block(Vector2i(2,2),BlockType.Wall)
+	$GridManager.put_block(Vector2i(2,4),BlockType.Wall)
 
-	#_to_spawn_point()
+	_to_spawn_point()
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle top down cam"):
 		$Player.ACTIVE_CAMERA = $Player/CameraController/CameraTargetTopDown/CamTopDown

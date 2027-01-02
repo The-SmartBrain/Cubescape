@@ -11,11 +11,11 @@ const type_2_scene = {BlockType.Ground: GROUND,BlockType.Wall: WALL,BlockType.Sp
 			
 		
 
-@export_range(0,100,1) var level_width :int = 10:
+@export_range(1,100,1) var level_width :int = 10:
 	set(val):
 		level_width= val
 		_apply_resize()
-@export_range(0,100,1) var level_length :int = 10:
+@export_range(1,100,1) var level_length :int = 10:
 	set(val):
 		level_length= val
 		_apply_resize()

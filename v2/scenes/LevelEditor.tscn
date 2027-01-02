@@ -9,8 +9,6 @@ size = Vector3(0.5, 0.1, 0.5)
 
 [node name="LevelEditor" type="Node3D" unique_id=949479253]
 script = ExtResource("1_s7obj")
-level_width = 66
-level_length = 56
 
 [node name="GridManager" parent="." unique_id=543638130 instance=ExtResource("2_d8apj")]
 

@@ -68,19 +68,22 @@ func _block(pos: Vector3,type: BlockType) -> Node3D:
 	$Blocks.add_child(block)
 	return block
 
-func put_block(pos:Vector2i,type:BlockType=BlockType.Ground) -> void:
-	if pos.x >= block_grid.width: return 
-	if pos.y >= block_grid.length: return 
-	if pos.x < 0 or pos.y < 0 : return
+func put_block(pos:Vector2i,type:BlockType=BlockType.Ground) -> Node3D:
+	if block_grid == null:
+		gen_grid()
+	if pos.x >= block_grid.width: return null
+	if pos.y >= block_grid.length: return null 
+	if pos.x < 0 or pos.y < 0 : return null
 	block_grid.put(BlockGrid.BlockEntry.new(type,-1),pos.x,pos.y)
 	var node :Node3D= pos_to_node.get(pos)
 	if node != null:
 		$Blocks.remove_child(node)
 		node.queue_free()
 		pos_to_node[pos] = null
-	if type == BlockType.Empty:return
+	if type == BlockType.Empty:return null
 	var block = _block(Vector3(pos.x,-0.5,pos.y),type)
 	pos_to_node[pos] = block 
+	return block
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_request_apply()

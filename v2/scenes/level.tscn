@@ -94,4 +94,3 @@ vertical_alignment = 1
 uppercase = true
 
 [node name="GridManager" parent="." unique_id=543638130 instance=ExtResource("3_w8frs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.005, 4.5)
